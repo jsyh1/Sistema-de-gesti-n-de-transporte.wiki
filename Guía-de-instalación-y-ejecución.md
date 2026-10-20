@@ -11,7 +11,7 @@ El proyecto se desarrolla utilizando las siguientes tecnologías:
 
 - **Backend:** .NET.
 - **Frontend:** React.
-- **Base de datos:** Microsoft SQL Server.
+- **Base de datos:** Microsoft SQL Server (motor definido para el proyecto).
 - **API:** servicios REST para la comunicación entre el frontend y el backend.
 - **Documentación de la API:** Swagger, si está habilitado en la configuración del backend.
 
