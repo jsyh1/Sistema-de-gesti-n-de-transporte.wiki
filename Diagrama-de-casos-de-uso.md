@@ -1,1 +1,2 @@
-<img width="1084" height="1021" alt="uso drawio (1)" src="https://github.com/user-attachments/assets/527808c7-cc89-45c5-a694-46523855a46b" />
+
+<img width="1346" height="460" alt="uso drawio (2)" src="https://github.com/user-attachments/assets/76bc24d2-6b95-461c-b3b1-77a86d4935fc" />
