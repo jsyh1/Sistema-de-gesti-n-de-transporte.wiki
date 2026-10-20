@@ -1,9 +1,4 @@
 
-<text color="secondary" size="sm">Nombre recomendado de la página: `Requisitos funcionales y no funcionales`</text>
-
-```markdown
-# Requisitos funcionales y no funcionales
-
 ## 1. Objetivo
 
 Este documento establece los requisitos funcionales y técnicos del Sistema de Gestión de Transporte.
