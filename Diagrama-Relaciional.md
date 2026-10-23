@@ -98,6 +98,16 @@ CREATE TABLE ProgramacionesActivasBusDia (
     )
 ) ENGINE = InnoDB;
 
+INSERT INTO ProgramacionBuses.Usuarios
+    (NombreUsuario, PasswordHash, Activo, RolId)
+VALUES
+    (
+        'Administrador',
+        'AQAAAAIAAYagAAAAEJI+6jMAUGOm61kO3LdMQfRn8GNIZz5jICtsYju82OlrsfyidALTYPnM48LjvXV/Xw==',
+        TRUE,
+        1
+    );
+
 INSERT INTO Roles (Nombre)
 VALUES ('Administrador'), ('Conductor');</span></span></code></pre><h2><span><span>7. Consideraciones de ejecución</span></span></h2><ul><li><p><span><span>Ejecutar el script en un servidor MySQL con permisos para crear bases de datos y tablas.</span></span></p></li><li><p><span><span>El script está pensado para crear la estructura inicial; no elimina tablas existentes ni debe considerarse una migración automática.</span></span></p></li><li><p><span><span>Ejecutar el </span></span><code><span><span>INSERT</span></span></code><span><span> de roles una sola vez en una instalación inicial para evitar conflictos con la restricción </span></span><code><span><span>UNIQUE</span></span></code><span><span> de </span></span><code><span><span>Roles.Nombre</span></span></code><span><span>.</span></span></p></li><li><p><span><span>Las contraseñas deben almacenarse como hashes seguros, no como texto plano.</span></span></p></li><li><p><span><span>Las restricciones </span></span><code><span><span>CHECK</span></span></code><span><span> requieren una versión de MySQL que las aplique efectivamente.</span></span></p></li></ul><h2><span><span>8. Resultado esperado</span></span></h2><p><span><span>Al finalizar la ejecución inicial, la base de datos </span></span><code><span><span>ProgramacionBuses</span></span></code><span><span> tendrá seis tablas relacionadas y dos roles predefinidos: </span></span><code><span><span>Administrador</span></span></code><span><span> y </span></span><code><span><span>Conductor</span></span></code><span><span>.</span></span></p><p><span><span>Esta estructura proporciona la persistencia de datos para los módulos de usuarios, roles, buses, conductores y programación de operaciones del sistema de transporte.</span></span></p></body></html><!--EndFragment-->
 </body>
