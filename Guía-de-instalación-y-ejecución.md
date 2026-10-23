@@ -11,7 +11,7 @@ El proyecto se desarrolla utilizando las siguientes tecnologías:
 
 - **Backend:** .NET.
 - **Frontend:** React.
-- **Base de datos:** Microsoft SQL Server (motor definido para el proyecto).
+- **Base de datos:** MySQL.
 - **API:** servicios REST para la comunicación entre el frontend y el backend.
 - **Documentación de la API:** Swagger, si está habilitado en la configuración del backend.
 
@@ -22,8 +22,8 @@ Antes de ejecutar el proyecto, se debe contar con:
 - Git para clonar el repositorio.
 - El SDK de .NET compatible con el proyecto.
 - Node.js y npm para ejecutar la aplicación React.
-- Microsoft SQL Server.
-- Una herramienta para administrar la base de datos, como SQL Server Management Studio.
+- MySQL.
+- Una herramienta para administrar la base de datos, como MySQL Workbench.
 - Un editor de código, como Visual Studio o Visual Studio Code.
 
 Las versiones deben corresponder a las utilizadas en el proyecto. La versión de .NET puede verificarse en el archivo del proyecto y la de Node.js en la configuración del frontend.

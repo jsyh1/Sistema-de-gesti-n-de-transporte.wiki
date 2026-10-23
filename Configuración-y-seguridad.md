@@ -3,7 +3,7 @@
 
 Este documento describe las consideraciones de configuración y seguridad del Sistema de Gestión de Transporte.
 
-La aplicación utiliza un backend .NET, una interfaz React y una base de datos SQL Server. Por lo tanto, la seguridad debe contemplarse en la comunicación entre sus componentes, en el almacenamiento de información y en el control de acceso a las operaciones.
+La aplicación utiliza un backend .NET, una interfaz React y una base de datos MySQL. Por lo tanto, la seguridad debe contemplarse en la comunicación entre sus componentes, en el almacenamiento de información y en el control de acceso a las operaciones.
 
 ## 2. Gestión de la configuración
 
@@ -11,7 +11,7 @@ Los parámetros de configuración deben mantenerse separados del código fuente 
 
 Entre estos parámetros se encuentran:
 
-- Cadena de conexión a SQL Server.
+- Cadena de conexión a MySQL.
 - Credenciales utilizadas por la aplicación.
 - Configuración de autenticación.
 - Claves secretas y parámetros de firma de tokens, si se utiliza JWT.
@@ -26,7 +26,7 @@ Se deben aplicar las siguientes medidas:
 1. No publicar contraseñas reales en archivos de configuración versionados.
 2. Utilizar variables de entorno o un mecanismo seguro de administración de secretos.
 3. No guardar contraseñas en texto plano.
-4. Limitar los permisos de las cuentas utilizadas para conectarse a SQL Server.
+4. Limitar los permisos de las cuentas utilizadas para conectarse a MySQL.
 5. Cambiar las credenciales de ejemplo antes de utilizar el sistema fuera del entorno de desarrollo.
 6. No incluir tokens de acceso en capturas, documentación pública o registros.
 
@@ -91,13 +91,13 @@ Antes de guardar una programación, el sistema debe comprobar:
 
 Estas validaciones deben ser consistentes al crear o modificar asignaciones. Cuando sea necesario, se deben complementar con restricciones y transacciones de base de datos para proteger la integridad de la información.
 
-## 8. Seguridad de SQL Server
+## 8. Seguridad de MySQL
 
 Se recomienda:
 
 - Utilizar consultas parametrizadas para evitar inyecciones SQL.
 - Asignar a la aplicación únicamente los permisos necesarios.
-- Evitar utilizar cuentas administrativas de SQL Server para el funcionamiento ordinario.
+- Evitar utilizar cuentas administrativas de MySQL para el funcionamiento ordinario.
 - Mantener protegidas las credenciales de conexión.
 - Validar restricciones de integridad y relaciones entre tablas.
 - Evitar la exposición de datos de conexión en los mensajes de error.

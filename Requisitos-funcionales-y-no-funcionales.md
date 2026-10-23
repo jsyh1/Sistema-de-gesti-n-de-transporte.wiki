@@ -146,7 +146,7 @@ La solución debe utilizar:
 
 - .NET para el backend.
 - React para la interfaz de usuario.
-- SQL Server para el almacenamiento de información.
+- MySQL para el almacenamiento de información.
 
 ### RNF-02. Usabilidad y diseño responsivo
 

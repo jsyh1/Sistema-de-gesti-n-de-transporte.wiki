@@ -11,7 +11,7 @@ Este diccionario complementa el diagrama relacional de la base de datos.
 - **FK:** clave foránea. Relaciona un registro con otra entidad.
 - **UNIQUE:** restricción de unicidad.
 - **NOT NULL:** el atributo no permite valores nulos.
-- **Tipo de dato:** tipo utilizado por la implementación en SQL Server.
+- **Tipo de dato:** tipo utilizado por la implementación en MySQL.
 
 Los nombres y tipos indicados a continuación son conceptuales. Deben ajustarse a la estructura real de la base de datos.
 
@@ -163,7 +163,7 @@ Para cerrar este documento, verificar cada entidad contra el diagrama relacional
 |---|---|
 | Nombre de las tablas | Diagrama relacional y script SQL |
 | Nombre y tipo de los campos | Definición real de cada tabla |
-| Claves primarias | Restricciones de SQL Server |
+| Claves primarias | Restricciones de MySQL |
 | Claves foráneas | Relaciones de la base de datos |
 | Valores únicos | Índices y restricciones UNIQUE |
 | Campos obligatorios | Restricciones NOT NULL |

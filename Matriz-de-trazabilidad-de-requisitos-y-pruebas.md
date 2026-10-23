@@ -44,7 +44,7 @@ Los identificadores CU y TC anteriores son propuestas para organizar la matriz. 
 |---|---|---|---|
 | RT-01 | Backend en .NET | Estructura del proyecto y archivos de configuración | Revisar el proyecto y su ejecución |
 | RT-02 | Frontend en React | Estructura del frontend y dependencias | Ejecutar la interfaz |
-| RT-03 | Base de datos SQL Server | Script, tablas y relaciones | Conectarse y consultar la base de datos |
+| RT-03 | Base de datos MySQL | Script, tablas y relaciones | Conectarse y consultar la base de datos |
 | RT-04 | API REST | Endpoints documentados | Probar operaciones de la API |
 | RT-05 | Documentación Swagger | Interfaz o definición de la API, si está habilitada | Revisar los endpoints documentados |
 | RT-06 | Inyección de dependencias | Configuración y clases involucradas | Inspección del código |
