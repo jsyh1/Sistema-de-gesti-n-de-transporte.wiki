@@ -1,36 +1,41 @@
+# Guía de instalación y ejecución
 
-## 1. Objetivo
+## Requisitos
 
-Este documento describe los requisitos previos, la configuración y los pasos necesarios para instalar y ejecutar el Sistema de Gestión de Transporte.
+- .NET SDK 10.
+- Node.js 20.19+ o 22.12+ y npm.
+- MySQL accesible desde la máquina que ejecuta la API.
+- Git.
 
-La aplicación permite administrar buses, conductores y horarios, además de consultar la programación semanal de acuerdo con los permisos del usuario.
+## Base de datos y API
 
-## 2. Tecnologías utilizadas
+Crea la base de datos y las tablas con el script inicial de [Diagrama relacional](Diagrama-Relaciional). El script es para una instalación vacía y sus inserciones se ejecutan una sola vez. La cuenta inicial contiene un hash, pero el script no publica una contraseña en texto claro. Configura una credencial válida antes de iniciar sesión.
 
-El proyecto se desarrolla utilizando las siguientes tecnologías:
+En PowerShell, desde la raíz del repositorio:
 
-- **Backend:** .NET.
-- **Frontend:** React.
-- **Base de datos:** MySQL.
-- **API:** servicios REST para la comunicación entre el frontend y el backend.
-- **Documentación de la API:** Swagger, si está habilitado en la configuración del backend.
+~~~powershell
+$env:ConnectionStrings__DefaultConnection = "Server=localhost;Port=3306;Database=ProgramacionBuses;User ID=APP_USER;Password=APP_PASSWORD;"
+$env:Jwt__Key = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+dotnet run --project .\SistemaTransporte.Api\SistemaTransporte.Api.csproj --launch-profile http
+~~~
 
-## 3. Requisitos previos
+Usa una cuenta MySQL de aplicación con permisos mínimos. Jwt:Key debe contener al menos 32 bytes y mantenerse fuera del repositorio.
 
-Antes de ejecutar el proyecto, se debe contar con:
+El perfil http sirve la API en http://localhost:5267. En Development, Swagger UI está en http://localhost:5267/swagger y OpenAPI en /openapi/v1.json.
 
-- Git para clonar el repositorio.
-- El SDK de .NET compatible con el proyecto.
-- Node.js y npm para ejecutar la aplicación React.
-- MySQL.
-- Una herramienta para administrar la base de datos, como MySQL Workbench.
-- Un editor de código, como Visual Studio o Visual Studio Code.
+## Frontend
 
-Las versiones deben corresponder a las utilizadas en el proyecto. La versión de .NET puede verificarse en el archivo del proyecto y la de Node.js en la configuración del frontend.
+En otra terminal, desde la carpeta client:
 
-## 4. Obtener el código fuente
+~~~powershell
+npm install
+npm run dev
+~~~
 
-Clonar el repositorio:
+Vite publica el cliente en http://localhost:5173 y reenvía /api a http://localhost:5267. Cambia el destino de desarrollo con VITE_API_PROXY_TARGET.
 
-```bash
-git clone https://github.com/jsyh1/Sistema-de-gesti-n-de-transporte.git
+Si configuras VITE_API_BASE_URL para llamar directamente a la API, el servidor debe permitir CORS desde el origen del cliente; el proyecto no configura CORS por sí mismo.
+
+## Comprobaciones
+
+Desde la raíz puedes ejecutar las pruebas del backend con dotnet test SistemaTransporte.slnx. Usan DAOs en memoria y no necesitan MySQL. En client, npm run build y npm run lint verifican el cliente.
